@@ -1,6 +1,6 @@
-# Esto es solo el comienzo · Museo Virtual de la historia energética de México
+# Museo Virtual de Bolsillo · Esto es solo el comienzo
 
-Presentación del seminario del 4 de diciembre de 2026 en el Instituto de Energías Renovables (IER-UNAM): de una tarea de la asignatura *Recursos Energéticos y Necesidades de México* a un museo físico, un museo virtual y una experiencia de realidad virtual.
+Presentación del seminario «Museo Virtual de Bolsillo», del 4 de diciembre de 2026 en el Instituto de Energías Renovables (IER-UNAM): de una tarea de la asignatura *Recursos Energéticos y Necesidades de México* a un museo físico, un museo virtual y una experiencia de realidad virtual.
 
 **Ver la presentación:** https://zeus0-3.github.io/presentacion-museo-virtual/
 **Recorrer el museo:** https://zeus0-3.github.io/museo-virtual/
