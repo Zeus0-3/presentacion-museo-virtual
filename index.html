@@ -302,6 +302,11 @@ h1,h2,h3{font-weight:700}
 #stage.midiendo .slide,#stage.midiendo .slide *{transition:none!important;animation:none!important}
 #stage.midiendo .slide,#stage.midiendo .slide .a,#stage.midiendo .slide .f{transform:none!important}
 .frame.pmedia{top:298px}
+
+/* portada de inicio: la anterior (oscura con video), pedida por Zeus; letra para proyector */
+.slide.dark .eyebrow{color:var(--lamp)}
+.slide.dark .eyebrow::after{background:var(--lamp)}
+#d01 .lead{font-size:48px;color:#e6dac4}
 </style>
 </head>
 <body>
@@ -309,16 +314,16 @@ h1,h2,h3{font-weight:700}
 <div id="viewport"><div id="stage">
 
 <!-- @@d01@@ -->
-<section class="slide portada" id="d01" data-t="0:00" data-title="Portada" data-who="Luis" data-notes="Luis: saludo. Nos presentamos en una frase cada uno. Dejar que se encienda la luz y se lea el título.">
+<section class="slide dark" id="d01" data-t="0:00" data-title="Portada" data-who="Luis" data-notes="Luis: saludo. Nos presentamos en una frase cada uno. Dejar que se encienda la luz y se lea el título.">
+  <div class="frame kb f" style="--d:.1;left:0;top:0;width:1920px;height:1080px;padding:0;box-shadow:none"><div class="in" style="outline:none;opacity:.38"><div class="ph">Vista del museo<br>(clip: 01_aereo_o_atrio.mp4)</div><video src="assets/clips/01_aereo_o_atrio.mp4" muted loop playsinline preload="none" style="position:relative"></video></div></div>
   <div class="lampcone"></div>
-  <div class="umbral"></div>
-  <div class="frame pmedia"><div class="in"><video src="assets/clips/01_aereo_o_atrio.mp4" muted loop playsinline preload="none"></video></div></div>
-  <div class="ptext">
-    <div class="eyebrow a" style="--d:.3">Museo virtual de la historia energética de México</div>
-    <h1 class="big a" style="--d:.7;margin-top:34px">Esto es solo<br><em>el comienzo</em></h1>
-    <p class="lead a" style="--d:1.3">De una asignatura a un museo que se camina</p>
-    <div class="pfirma a" style="--d:1.9">Luis Ballesteros · Zeus Neory López Flores<span>IER-UNAM · 4 de diciembre de 2026</span></div>
+  <div style="position:absolute;left:0;right:0;top:200px;text-align:center">
+    <div class="eyebrow a" style="--d:.8">Museo virtual de la historia energética de México</div>
+    <h1 class="big a" style="--d:1.4;margin-top:40px;color:var(--cream)">Esto es solo<br><span style="font-style:italic;color:var(--lamp2)">el comienzo</span></h1>
+    <p class="lead a" style="--d:2.6;margin-top:46px">De una asignatura a un museo que se camina</p>
   </div>
+  <div class="a" style="--d:3.6;position:absolute;left:0;right:0;bottom:80px;text-align:center;font-size:32px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e6dac4">Luis Ballesteros · Zeus Neory López Flores<br><span style="font-size:30px;letter-spacing:.08em">IER-UNAM · 4 de diciembre de 2026</span></div>
+  <div class="vig"></div>
 </section>
 <!-- @@/d01@@ -->
 
@@ -929,7 +934,7 @@ function encuadrar(){
   stage.classList.add('midiendo');
   var r0=stage.getBoundingClientRect(),k=r0.width/1920;
   slides.forEach(function(s){
-    if(s.classList.contains('portada'))return;
+    if(s.classList.contains('portada')||s.classList.contains('dark'))return;
     var w=s.querySelector(':scope>.encuadre');
     if(!w){w=document.createElement('div');w.className='encuadre';
       [].slice.call(s.children).forEach(function(c){
