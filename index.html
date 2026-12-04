@@ -307,6 +307,26 @@ h1,h2,h3{font-weight:700}
 .slide.dark .eyebrow{color:var(--lamp)}
 .slide.dark .eyebrow::after{background:var(--lamp)}
 #d01 .lead{font-size:48px;color:#e6dac4}
+
+/* ---------- v5 3D (3-dic noche): galería en 3D: la pared gira y se hunde, la nueva llega girando ---------- */
+#stage{perspective:2400px;perspective-origin:50% 45%}
+.slide{transform-origin:50% 50%;backface-visibility:hidden;
+ transform:translateX(calc(var(--dir)*58%)) translateZ(-520px) rotateY(calc(var(--dir)*-38deg));
+ transition:opacity .55s ease,transform .95s cubic-bezier(.25,.75,.2,1),visibility 0s .95s}
+.slide.active{transform:none;transition:opacity .55s ease .1s,transform .95s cubic-bezier(.25,.75,.2,1),visibility 0s}
+.slide.active.leaving{opacity:0;transform:translateX(calc(var(--dir)*-58%)) translateZ(-520px) rotateY(calc(var(--dir)*38deg));
+ transition:opacity .6s ease .15s,transform .95s cubic-bezier(.45,0,.25,1)}
+/* vitrina 3D: la sala nueva se acerca desde el fondo mientras se abre */
+.slide.active.vitrina{animation:vitrina3d 1s cubic-bezier(.22,.68,.24,1) both}
+@keyframes vitrina3d{from{clip-path:inset(22% 28%);transform:translateZ(-700px)}to{clip-path:inset(0);transform:none}}
+/* volumen: el espacio detrás es una sala en penumbra y cada diapositiva es un panel con sombra */
+#stage{background:radial-gradient(ellipse 70% 60% at 50% 45%,#6b5a43,#2a2218 75%,#17120c)}
+/* capas listas antes del giro: sólo la actual, la anterior y la siguiente */
+.slide.active,.slide.cerca{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){
+ .slide,.slide.active,.slide.active.leaving{transform:none!important}
+ .slide.active.vitrina{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -966,10 +986,11 @@ function go(n){
   stage.classList.toggle('back',cur>=0&&n<cur);
   if(cur>=0){var sal=slides[cur];sal.classList.add('leaving');videos(sal,false);
     sal._seq=(sal._seq||0)+1;var q=sal._seq;
-    setTimeout(function(){if(sal._seq===q&&slides[cur]!==sal)sal.classList.remove('active','leaving');},650);}
+    setTimeout(function(){if(sal._seq===q&&slides[cur]!==sal)sal.classList.remove('active','leaving');},1000);}
   var adelante=n>cur;
   cur=n;var s=slides[cur];s.classList.remove('active','leaving');void s.offsetWidth;s.classList.add('active');videos(s,true);contar(s);
-  s.classList.remove('vitrina');if(adelante&&cur>0&&s.dataset.t){void s.offsetWidth;s.classList.add('vitrina');clearTimeout(s._vit);s._vit=setTimeout(function(){s.classList.remove('vitrina');},950);}
+  s.classList.remove('vitrina');if(adelante&&cur>0&&s.dataset.t){void s.offsetWidth;s.classList.add('vitrina');clearTimeout(s._vit);s._vit=setTimeout(function(){s.classList.remove('vitrina');},1050);}
+  slides.forEach(function(x,i){x.classList.toggle('cerca',Math.abs(i-cur)===1);});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
   document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
   document.getElementById('notes').textContent=(s.dataset.t?'⏱ Aquí deberían ir en '+s.dataset.t+' · ':'')+(s.dataset.notes||'');
