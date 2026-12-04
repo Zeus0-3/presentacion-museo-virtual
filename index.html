@@ -197,7 +197,7 @@ a.btn{display:inline-block;padding:24px 54px;background:var(--lamp);color:#1a120
  *{animation-duration:.01ms!important;animation-delay:0s!important}
 }
 
-/* ---------- animaciones v3 (3-dic noche): decididas entre Claude y Codex ---------- */
+/* ---------- animaciones v3 (3-dic noche) ---------- */
 /* transición sin desenfoque (medido: el blur de pantalla completa trababa), más corta; la salida es más rápida que la entrada */
 .slide{transform:translateX(calc(var(--dir)*40px)) scale(1.01);filter:none;
  transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
@@ -223,7 +223,7 @@ a.btn{display:inline-block;padding:24px 54px;background:var(--lamp);color:#1a120
 /* la luz parpadea sólo en las portadas oscuras; en las demás se enciende suave */
 @keyframes lampsuave{from{opacity:0}to{opacity:1}}
 .slide.active:not(.dark) .lampcone{animation:lampsuave 1s ease-out .1s forwards}
-/* movimiento reducido completo (propuesta de Codex) */
+/* movimiento reducido completo */
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
   transition-duration:0s!important;transition-delay:0s!important}
@@ -578,21 +578,50 @@ h1,h2,h3{font-weight:700}
 <!-- @@/d11@@ -->
 
 <!-- @@d12@@ -->
-<section class="slide" id="d12" data-title="El equipo" data-who="Zeus" data-notes="Zeus: idea central del método. La IA escribe el código; las decisiones son humanas. No soy informático: aprendí a dirigir.">
+<section class="slide" id="d12" data-title="El humano en el ciclo" data-who="Zeus" data-notes="Zeus: así trabajamos, y es lo central. Yo planteo la idea: para qué sirve y hasta dónde llega. Claude busca y me muestra lo que encuentra, fuentes y modelos. Yo leo y decido qué entra, con qué parámetros y qué se descarta. Luego Claude integra lo investigado y escribe el código. Yo lo pruebo y lo apruebo, o le pido otra vuelta. La IA busca y programa; las decisiones son humanas.">
   <div class="lampcone"></div>
-  <div style="position:absolute;left:130px;top:150px;right:130px">
-    <div class="eyebrow a" style="--d:.2">El método</div>
-    <h2 class="t2 a" style="--d:.5;margin-top:22px">El equipo</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:70px">
-      <div class="plaque a" style="--d:1.2"><small>Director</small><b>Zeus</b><span>Decide, aprueba y prueba.</span></div>
-      <div class="plaque a" style="--d:1.9"><small>Ingeniero · IA</small><b>Claude</b><span>Escribe el código.</span></div>
-      <div class="plaque a" style="--d:2.6"><small>Inventor y revisor · IA</small><b>Codex</b><span>Propone y revisa.</span></div>
+  <div style="position:absolute;left:100px;top:150px;right:100px">
+    <div class="eyebrow a" style="--d:.2">El método · cómo trabajamos</div>
+    <h2 class="t2 a" style="--d:.5;margin-top:22px">El humano en el ciclo</h2>
+    <div class="flow" style="gap:14px;margin-top:64px;align-items:stretch">
+      <div class="plaque a" style="--d:1.0;background:#f6efe1;border-color:var(--acc);outline-color:var(--acc)"><small style="color:var(--acc)">1 · Zeus</small><b style="color:var(--ink)">Plantea</b><span style="color:#3a3128">la idea, para qué y hasta dónde</span></div><div class="arr a" style="--d:1.2;align-self:center">→</div>
+      <div class="plaque a" style="--d:1.4"><small>2 · Claude</small><b>Busca</b><span>y muestra lo que encuentra</span></div><div class="arr a" style="--d:1.6;align-self:center">→</div>
+      <div class="plaque a" style="--d:1.8;background:#f6efe1;border-color:var(--acc);outline-color:var(--acc);box-shadow:0 0 0 6px rgba(184,145,63,.35),0 18px 50px rgba(0,0,0,.25)"><small style="color:var(--acc)">3 · Zeus</small><b style="color:var(--ink)">Lee y decide</b><span style="color:#3a3128">qué entra, con qué parámetros</span></div><div class="arr a" style="--d:2.0;align-self:center">→</div>
+      <div class="plaque a" style="--d:2.2"><small>4 · Claude</small><b>Integra</b><span>lo investigado y escribe el código</span></div><div class="arr a" style="--d:2.4;align-self:center">→</div>
+      <div class="plaque a" style="--d:2.6;background:#f6efe1;border-color:var(--acc);outline-color:var(--acc)"><small style="color:var(--acc)">5 · Zeus</small><b style="color:var(--ink)">Prueba</b><span style="color:#3a3128">aprueba o pide otra vuelta</span></div>
     </div>
-    <p class="lead a" style="--d:3.6;margin-top:70px;color:var(--acc)">La IA programa. Las decisiones son humanas.</p>
+    <p class="a" style="--d:3.0;text-align:center;margin-top:26px;font:italic 500 40px var(--serif);color:var(--acc)">↺ y otra vuelta</p>
+    <p class="lead a" style="--d:3.6;margin-top:30px">La IA busca y programa; <span style="color:var(--acc)">las decisiones son humanas.</span></p>
   </div>
   <div class="vig"></div>
 </section>
 <!-- @@/d12@@ -->
+
+<!-- @@d12b@@ -->
+<section class="slide" id="d12b" data-title="Lo que pone el humano" data-who="Zeus" data-notes="Zeus: la idea, la coordinación y las capacidades las puse yo; la IA ejecutó con esa visión. Planear, buscar, verificar las fuentes, decidir qué se descarga, preguntarse cómo implementarlo, bajo qué parámetros, con qué finalidad y cuál es el límite: eso lo hace un humano. La IA asiste. Una persona podría hacerlo sola, pero le tomaría muchísimo más tiempo que usando la IA como herramienta.">
+  <div class="lampcone"></div>
+  <div style="position:absolute;left:130px;top:150px;right:130px">
+    <div class="eyebrow a" style="--d:.2">El método</div>
+    <h2 class="t2 a" style="--d:.5;margin-top:22px">Lo que pone el humano</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px;margin-top:40px">
+      <ul class="hitos" style="margin-top:0">
+        <li class="a" style="--d:1.0;font-size:40px">¿Qué planeamos?</li>
+        <li class="a" style="--d:1.3;font-size:40px">¿Dónde buscamos?</li>
+        <li class="a" style="--d:1.6;font-size:40px">¿La fuente es confiable?</li>
+        <li class="a" style="--d:1.9;font-size:40px">¿Qué se descarga y con qué licencia?</li>
+      </ul>
+      <ul class="hitos" style="margin-top:0">
+        <li class="a" style="--d:2.2;font-size:40px">¿Cómo se implementa?</li>
+        <li class="a" style="--d:2.5;font-size:40px">¿Bajo qué parámetros?</li>
+        <li class="a" style="--d:2.8;font-size:40px">¿Con qué finalidad?</li>
+        <li class="a" style="--d:3.1;font-size:40px">¿Cuál es el límite?</li>
+      </ul>
+    </div>
+    <p class="lead a" style="--d:3.8;margin-top:50px"><span style="color:var(--acc)">Eso lo hace un humano.</span> La IA asiste: una persona podría hacerlo sola, pero le tomaría muchísimo más tiempo.</p>
+  </div>
+  <div class="vig"></div>
+</section>
+<!-- @@/d12b@@ -->
 
 <!-- @@d13@@ -->
 <section class="slide" id="d13" data-title="Trabajar por tandas" data-who="Zeus" data-notes="Zeus: equipos de agentes de IA, hasta 30 por tanda. Cada agente recibe solo su parte. Ejemplo: en una tanda se hicieron al mismo tiempo el cielo, la música, el modo kiosco y los créditos.">
@@ -648,6 +677,46 @@ h1,h2,h3{font-weight:700}
   <div class="vig"></div>
 </section>
 <!-- @@/d15@@ -->
+
+<!-- @@d15b@@ -->
+<section class="slide" id="d15b" data-title="Una página web" data-who="Zeus" data-notes="Zeus: el museo es una sola página web. index.html manda llamar a las carpetas: vendor/ trae Three.js r128, el motor 3D, con licencia MIT; js/ tiene 5 programas (cargador, agua, cielo, sonido y VR); assets/modelos/ tiene 106 archivos .glb: 53 modelos normales y 53 ligeros para celular; assets/texturas/ tiene 86 imágenes: 74 son CC0 de Poly Haven y ambientCG y 12 se hicieron aquí por script (corteza, hojas, cuero, papel y mango de la lupa); mamparas/ tiene 24 imágenes, 21 audios y 21 subtítulos; album/ tiene 216 fotos con su ficha. Aclaración: yo creía que con Node el museo «se transformaba a lenguaje Java». No: todo está en JavaScript, que es otro lenguaje; Node corre las herramientas: la que limpia y revisa los archivos antes de publicar, el empaquetador, el servidor local de VR y las pruebas. Fuentes: Museo_Virtual_VR/index.html (líneas 1168–1197, orden de carga), conteo de archivos en assets/modelos, assets/texturas, mamparas, album y js; vendor/three.min.js (r128, MIT); creditos/LICENCIAS.txt (líneas 54–69 modelos, 75–145 texturas CC0, 147–148 texturas hechas aquí); trabajo/blender/arbol/texturas_arbol.py, bitacora/texturas_bitacora.py y lupa/lupa.py (las 12 propias); herramientas/publicar-web.js, empaquetar.js y servir-vr.js.">
+  <div class="lampcone"></div>
+  <div style="position:absolute;left:110px;top:110px;right:110px">
+    <div class="eyebrow a" style="--d:.2">Cómo funciona por dentro</div>
+    <h2 class="t2 a" style="--d:.5;margin-top:22px">Una página web</h2>
+    <div class="flow" style="display:grid;grid-template-columns:300px auto repeat(3,1fr);gap:30px 24px;align-items:stretch;margin-top:50px">
+      <div class="plaque a" style="--d:1.0;grid-row:1 / span 2;align-self:center;border-color:var(--lamp)"><small style="text-transform:none">El centro</small><b>index.html</b><span>llama a cada carpeta</span></div>
+      <div class="arr a" style="--d:1.3;grid-row:1 / span 2;align-self:center">→</div>
+      <div class="plaque a" style="--d:1.6"><small style="text-transform:none">vendor/</small><b>Three.js r128</b><span>el motor 3D · MIT</span></div>
+      <div class="plaque a" style="--d:1.9"><small style="text-transform:none">js/</small><b>5 programas</b><span>cargador, agua, cielo, sonido y VR</span></div>
+      <div class="plaque a" style="--d:2.2"><small style="text-transform:none">assets/modelos/</small><b>106 modelos .glb</b><span>53 normales + 53 ligeros para celular</span></div>
+      <div class="plaque a" style="--d:2.5"><small style="text-transform:none">assets/texturas/</small><b>86 imágenes</b><span>74 CC0 de Poly Haven y ambientCG; 12 hechas aquí</span></div>
+      <div class="plaque a" style="--d:2.8"><small style="text-transform:none">mamparas/</small><b>24 imágenes</b><span>21 audios y 21 subtítulos</span></div>
+      <div class="plaque a" style="--d:3.1"><small style="text-transform:none">album/</small><b>216 fotos</b><span>cada una con su ficha</span></div>
+    </div>
+    <p class="lead a" style="--d:3.8;margin-top:50px;text-align:center">Todo en <span style="color:var(--acc)">JavaScript</span>: corre en el navegador, sin instalar nada.</p>
+  </div>
+  <div class="vig"></div>
+</section>
+<!-- @@/d15b@@ -->
+
+<!-- @@d15c@@ -->
+<section class="slide" id="d15c" data-title="De las piezas a la web" data-who="Zeus" data-notes="Zeus: así llegan las piezas a la web. 1) La IA escribe 65 scripts de Python en trabajo/blender: hacen los modelos .glb, cada uno en versión normal y ligera para celular, y también texturas propias, ayudantes y revisiones (no los 65 hacen un modelo). 2) Texturas de Poly Haven y ambientCG, sonidos de Kenney y OpenGameArt, todo CC0; tipografías con licencia OFL. 3) Node.js revisa y aligera: comprueba rutas, palabras prohibidas y tamaños, y quita comentarios y espacios del CSS y del JS sin cambiar la lógica (terser y html-minifier-terser); index.html pasa de 796 KB a 520 KB. 4) GitHub Pages lo sirve por https, que es lo que piden los sensores del celular y la VR. Y antes de publicar, 39 pruebas automáticas (39 programas de prueba; cada uno hace varias comprobaciones). Ojo: es JavaScript, no Java. Node no traduce: revisa y aligera con la misma lógica. Fuentes: Museo_Virtual_VR/trabajo/blender (65 .py); creditos/LICENCIAS.txt (modelos, texturas, tipografías); assets/sonidos/LICENCIAS-SONIDOS.txt; herramientas/publicar-web.js; index.html 795,677 bytes y Museo_Virtual_web/index.html 519,872 bytes; trabajo/tanda4/pruebas/resultado-todas-b9.txt («Todas pasan (39)», 4-dic).">
+  <div class="lampcone"></div>
+  <div style="position:absolute;left:90px;top:170px;right:90px">
+    <div class="eyebrow a" style="--d:.2">Cómo se hicieron</div>
+    <h2 class="t2 a" style="--d:.5;margin-top:22px">De las piezas a la web</h2>
+    <div class="flow" style="align-items:stretch">
+      <div class="plaque a" style="--d:1.0"><small>1</small><b>Blender + IA</b><span>65 scripts de Python: modelos .glb (normal y ligero), texturas propias y revisiones</span></div><div class="arr a" style="--d:1.2;align-self:center">→</div>
+      <div class="plaque a" style="--d:1.4"><small>2</small><b>Recursos libres</b><span>Texturas Poly Haven y ambientCG, sonidos Kenney y OpenGameArt (CC0); letras OFL</span></div><div class="arr a" style="--d:1.6;align-self:center">→</div>
+      <div class="plaque a" style="--d:1.8"><small>3</small><b>Node.js</b><span>Revisa rutas, palabras y tamaños; quita comentarios y espacios: index.html de 796&nbsp;KB a 520&nbsp;KB</span></div><div class="arr a" style="--d:2.0;align-self:center">→</div>
+      <div class="plaque a" style="--d:2.2"><small>4</small><b>GitHub Pages</b><span>Por https, que piden el celular y la VR</span></div>
+    </div>
+    <p class="lead a" style="--d:3.2;margin-top:70px">Y <span style="color:var(--acc)">39 pruebas automáticas</span> antes de publicar.</p>
+  </div>
+  <div class="vig"></div>
+</section>
+<!-- @@/d15c@@ -->
 
 <!-- @@d16@@ -->
 <section class="slide" id="d16" data-title="El contenido" data-who="Zeus" data-notes="Zeus: aquí está el trabajo de los equipos del museo físico. Al pisar el cuadro de cinta amarilla, cuenta 2 segundos, la cámara encuadra la imagen y suena la voz de Luis con subtítulos.">
@@ -718,6 +787,25 @@ h1,h2,h3{font-weight:700}
   <div class="vig"></div>
 </section>
 <!-- @@/d18c@@ -->
+
+<!-- @@d18d@@ -->
+<section class="slide" id="d18d" data-title="Con qué hicimos el visor" data-who="Zeus" data-notes="Zeus (eje 2): el visor se diseñó en Blender 5.3 por script, que saca los STL y los 3MF; se laminó en ideaMaker y se imprimió en la Raise3D de doble extrusor del IER, en PETG (cuerpo negro según la hoja de impresión) con el escudo de la UNAM y el logo del IER en dos colores. Lentes de 25 mm de diámetro, de un kit tipo Cardboard (el vendedor no da la focal); el visor está hecho a la medida del Realme 12+ sin funda. Se usa en el navegador, con WebXR o pantalla dividida, y un mando Bluetooth. Ojo: la focal de 45 mm es supuesta, nadie la midió; los ~$1,060 no incluyen las lentes; no hay foto del visor real; el video es un render de Blender.">
+  <div class="lampcone"></div>
+  <div style="position:absolute;left:100px;top:150px;width:840px">
+    <div class="eyebrow a" style="--d:.2">Eje 2 · Apropiación tecnológica</div>
+    <h2 class="t2 a" style="--d:.5;margin-top:22px;font-size:76px;white-space:nowrap">Con qué hicimos el visor</h2>
+    <ul class="hitos">
+      <li class="a" style="--d:1.2"><b>Diseño</b> <em>· Blender 5.3 por script (STL y 3MF)</em></li>
+      <li class="a" style="--d:1.6"><b>Impresión</b> <em>· laminador ideaMaker e impresora Raise3D de doble extrusor del IER</em></li>
+      <li class="a" style="--d:2.0"><b>Material</b> <em>· PETG, cuerpo negro; escudo UNAM y logo IER a dos colores</em></li>
+      <li class="a" style="--d:2.4"><b>Lentes</b> <em>· 25 mm de diámetro, de un kit tipo Cardboard</em></li>
+      <li class="a" style="--d:2.8"><b>En el navegador</b> <em>· WebXR o pantalla dividida, con mando Bluetooth</em></li>
+    </ul>
+  </div>
+  <div class="frame kb f" style="--d:.8;left:990px;top:330px;width:840px;height:473px"><div class="picturelight"></div><div class="in"><div class="ph" style="font-size:32px">Video del visor (render en Blender)<br>(clip: 08_visor_producto.mp4)</div><video src="assets/clips/08_visor_producto.mp4" muted loop playsinline preload="none" style="position:relative"></video></div></div>
+  <div class="vig"></div>
+</section>
+<!-- @@/d18d@@ -->
 
 <!-- @@d18b@@ -->
 <section class="slide" id="d18b" data-title="¿Cuánto costó?" data-who="Zeus" data-notes="Zeus (eje 2, apropiación tecnológica): las herramientas son libres. La suscripción de Claude, 15 dólares al mes, ya la teníamos: no se compró para esto. Visores: cartón 80, comercial 290, impreso en 3D con filamento de 1,000 más banda y protector de 30 cada uno. El museo físico salió más caro: 12 impresiones de 250 = 3,000 pesos. Lo caro fue el tiempo, no las herramientas.">
