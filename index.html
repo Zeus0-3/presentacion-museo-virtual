@@ -416,12 +416,12 @@ h1,h2,h3{font-weight:700}
 <!-- @@/d02@@ -->
 
 <!-- @@c1@@ -->
-<section class="slide dark cine" id="c1" data-title="Parte 1 · El origen" data-who="Luis" data-notes="Luis: cortinilla de la parte 1. Dejar que se escriba el título (unos 7 segundos) y avanzar.">
+<section class="slide dark cine" id="c1" data-title="Parte 1 · El origen" data-who="Luis" data-notes="Luis: cortinilla de la parte 1. Dejar que se escriba el título (unos 4 segundos) y avanzar.">
   <div class="caja">
-    <div class="parte tw" data-v="95" data-pausa="560">Parte 1</div>
-    <div class="tit tw" data-v="135" data-pausa="640">El origen</div>
+    <div class="parte tw" data-v="50" data-pausa="350">Parte 1</div>
+    <div class="tit tw" data-v="85" data-pausa="400">El origen</div>
     <div class="regla"></div>
-    <div class="eje tw" data-v="80">Eje 1 · Innovación educativa</div>
+    <div class="eje tw" data-v="36">Eje 1 · Innovación educativa</div>
     <span class="caret"></span>
   </div>
 </section>
@@ -545,12 +545,12 @@ h1,h2,h3{font-weight:700}
 <!-- @@/d10@@ -->
 
 <!-- @@c2@@ -->
-<section class="slide dark cine" id="c2" data-t="12:00" data-title="Parte 2 · La construcción" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 2. Dejar que se escriba el título (unos 7 segundos) y avanzar.">
+<section class="slide dark cine" id="c2" data-t="12:00" data-title="Parte 2 · La construcción" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 2. Dejar que se escriba el título (unos 4 segundos) y avanzar.">
   <div class="caja">
-    <div class="parte tw" data-v="95" data-pausa="560">Parte 2</div>
-    <div class="tit tw" data-v="135" data-pausa="640">La construcción</div>
+    <div class="parte tw" data-v="50" data-pausa="350">Parte 2</div>
+    <div class="tit tw" data-v="85" data-pausa="400">La construcción</div>
     <div class="regla"></div>
-    <div class="eje tw" data-v="80">Eje 2 · Apropiación tecnológica</div>
+    <div class="eje tw" data-v="36">Eje 2 · Apropiación tecnológica</div>
     <span class="caret"></span>
   </div>
 </section>
@@ -770,10 +770,10 @@ h1,h2,h3{font-weight:700}
 <!-- @@/d20@@ -->
 
 <!-- @@c3@@ -->
-<section class="slide dark cine" id="c3" data-t="32:00" data-title="Parte 3 · La prueba" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 3. Dejar que se escriba el título (unos 7 segundos) y avanzar.">
+<section class="slide dark cine" id="c3" data-t="32:00" data-title="Parte 3 · La prueba" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 3. Dejar que se escriba el título (unos 4 segundos) y avanzar.">
   <div class="caja">
-    <div class="parte tw" data-v="95" data-pausa="560">Parte 3</div>
-    <div class="tit tw" data-v="135" data-pausa="640">La prueba</div>
+    <div class="parte tw" data-v="50" data-pausa="350">Parte 3</div>
+    <div class="tit tw" data-v="85" data-pausa="400">La prueba</div>
     <div class="regla"></div>
     <span class="caret"></span>
   </div>
@@ -825,12 +825,12 @@ h1,h2,h3{font-weight:700}
 <!-- @@/d22@@ -->
 
 <!-- @@c4@@ -->
-<section class="slide dark cine" id="c4" data-t="42:00" data-title="Parte 4 · El potencial" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 4. Dejar que se escriba el título (unos 7 segundos) y avanzar.">
+<section class="slide dark cine" id="c4" data-t="42:00" data-title="Parte 4 · El potencial" data-who="Zeus" data-notes="Zeus: cortinilla de la parte 4. Dejar que se escriba el título (unos 4 segundos) y avanzar.">
   <div class="caja">
-    <div class="parte tw" data-v="95" data-pausa="560">Parte 4</div>
-    <div class="tit tw" data-v="135" data-pausa="640">El potencial</div>
+    <div class="parte tw" data-v="50" data-pausa="350">Parte 4</div>
+    <div class="tit tw" data-v="85" data-pausa="400">El potencial</div>
     <div class="regla"></div>
-    <div class="eje tw" data-v="80">Eje 3 · Visión universitaria</div>
+    <div class="eje tw" data-v="36">Eje 3 · Visión universitaria</div>
     <span class="caret"></span>
   </div>
 </section>
@@ -1099,7 +1099,7 @@ function teclear(s){
     var c=e._n[i];c.classList.add('on');twGolpe(c.textContent===' ');c.parentNode.insertBefore(car,c.nextSibling);i++;
     if(i>=e._n.length){k++;i=0;if(els[k])twRetorno();else twCampana();setTimeout(paso,+(e.dataset.pausa||380));}
     else setTimeout(paso,(c.textContent===' '?1.6:1)*(+e.dataset.v||45));}
-  setTimeout(paso,650);
+  setTimeout(paso,400);
 }
 function go(n){
   n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
