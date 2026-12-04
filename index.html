@@ -974,7 +974,7 @@ h1,h2,h3{font-weight:700}
 
 <script>
 /* Motor de la presentación final (paso 13). Teclas: → / espacio avanza, ← regresa, N notas, O índice, F pantalla completa,
-   T cronómetro (para ensayar), 1–6 respuestas en la diapositiva de preguntas, 0 cierra la respuesta. */
+   T cronómetro (para ensayar), M sonido de la máquina de escribir, 1–6 respuestas en la diapositiva de preguntas, 0 cierra la respuesta. */
 var RESP={"1": ["¿Cuánto hizo la IA y cuánto ustedes?", "La IA escribió el código y los modelos por script. Nosotros pusimos la idea, el contenido de los equipos, la voz y las fotos, y tomamos todas las decisiones: qué entra, qué se descarga y qué se rechaza. Y lo probamos."], "2": ["¿Cómo saben que lo que dice la IA es cierto?", "No le creemos sin revisar. Cada dato lleva su fuente con cita y enlace, y cada foto dice si es el equipo real, un equivalente o un esquema. Hubo agentes cuyo único trabajo era auditar a otros, y lo dudoso se rechazó."], "3": ["¿Necesito saber programar?", "Zeus no es informático. Se necesita saber qué quieres, explicarlo con claridad, revisar lo que sale y no aceptar lo que no está bien. La clave es dirigir y verificar."], "4": ["¿Funciona en mi celular? ¿Necesito lentes?", "Sí: se abre en el navegador del celular o de la computadora, sin instalar nada. Los lentes son opcionales: con un visor de cartón y el celular se entra en modo VR."], "5": ["¿Por qué en la web no se ven todas las imágenes?", "Por respeto a los derechos de autor. En la web sólo se muestran las imágenes con licencia libre; las demás dicen «Imagen disponible en el museo físico». El físico y el virtual se complementan."], "6": ["¿Qué sigue?", "Esto es solo el comienzo: el mismo método sirve para laboratorios virtuales, prácticas con equipos que no están a la mano y divulgación de la investigación del instituto. Ya hay equipos del IER en la Sala IV."]};
 var slides=[].slice.call(document.querySelectorAll('.slide')),cur=-1,stage=document.getElementById('stage');
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
@@ -1054,6 +1054,37 @@ function encuadrar(){
 [].forEach.call(document.querySelectorAll('.slide.cine .tw'),function(e){
   var t=e.textContent;e.textContent='';e._n=[];
   for(var i=0;i<t.length;i++){var c=document.createElement('span');c.className='ch';c.textContent=t[i];e.appendChild(c);e._n.push(c);}});
+
+/* v6b sonido (4-dic): máquina de escribir sintetizada con Web Audio (sin archivos). Tecla M: silenciar / activar */
+var TW={ctx:null,ruido:null,vol:.6,on:true};
+try{TW.on=localStorage.getItem('pres_tecleo')!=='0';}catch(e){}
+function twCtx(){
+  if(!TW.ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;TW.ctx=new A();
+    var n=Math.floor(TW.ctx.sampleRate*.6),b=TW.ctx.createBuffer(1,n,TW.ctx.sampleRate),d=b.getChannelData(0);
+    for(var i=0;i<n;i++)d[i]=Math.random()*2-1;TW.ruido=b;}
+  if(TW.ctx.state==='suspended')TW.ctx.resume();return TW.ctx;}
+/* el navegador sólo deja sonar después de una tecla o un clic: el primer avance lo desbloquea */
+addEventListener('keydown',function(){twCtx();},true);addEventListener('pointerdown',function(){twCtx();},true);
+function twListo(){if(!TW.on)return null;var c=twCtx();return c&&c.state==='running'?c:null;}
+function twRuido(c,t,frec,q,v,dur,tipo){var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=TW.ruido;s.playbackRate.value=.85+Math.random()*.3;f.type=tipo||'bandpass';f.frequency.value=frec;f.Q.value=q;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  s.connect(f);f.connect(g);g.connect(c.destination);s.start(t,Math.random()*.45);s.stop(t+dur+.02);}
+function twTono(c,t,f0,f1,v,dur,tipo){var o=c.createOscillator(),g=c.createGain();o.type=tipo||'triangle';
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02);}
+/* una tecla: chasquido metálico + golpe del tipo contra el rodillo; la barra espaciadora es más sorda */
+function twGolpe(espacio){var c=twListo();if(!c)return;var t=c.currentTime,v=TW.vol*(.8+Math.random()*.4);
+  if(espacio){twRuido(c,t,900,1,v*.45,.07);twTono(c,t,95,55,v*.5,.07);return;}
+  twRuido(c,t,2600+Math.random()*1000,2.5,v,.035);twRuido(c,t+.004,6000,1,v*.25,.02,'highpass');
+  twTono(c,t,170+Math.random()*50,60,v*.65,.06);}
+/* retorno del carro: trinquete (clics que se aceleran) y el golpe final */
+function twRetorno(){var c=twListo();if(!c)return;var t=c.currentTime,v=TW.vol*.5;
+  for(var i=0;i<9;i++){var ti=t+i*.028;twRuido(c,ti,3400,3,v*(.5+i*.05),.018);}
+  twRuido(c,t,700,.7,v*.35,.26);twRuido(c,t+.27,1800,1.5,v*1.2,.05);twTono(c,t+.27,140,55,v,.08);}
+/* la campanita del final de renglón */
+function twCampana(){var c=twListo();if(!c)return;var t=c.currentTime+.05,v=TW.vol*.35;
+  [[1,1,1.6],[2.76,.45,.9],[5.4,.2,.5]].forEach(function(p){twTono(c,t,2050*p[0],2050*p[0]*.995,v*p[1],p[2],'sine');});}
 function teclear(s){
   var q=s._tw=(s._tw||0)+1,els=[].slice.call(s.querySelectorAll('.tw')),car=s.querySelector('.caret');
   s.classList.remove('escrito','paso0','paso1','paso2');
@@ -1065,8 +1096,8 @@ function teclear(s){
     if(s._tw!==q||!s.classList.contains('active'))return;
     var e=els[k];if(!e){s.classList.add('escrito');return;}
     if(i===0)s.classList.add('paso'+k);
-    var c=e._n[i];c.classList.add('on');c.parentNode.insertBefore(car,c.nextSibling);i++;
-    if(i>=e._n.length){k++;i=0;setTimeout(paso,+(e.dataset.pausa||380));}
+    var c=e._n[i];c.classList.add('on');twGolpe(c.textContent===' ');c.parentNode.insertBefore(car,c.nextSibling);i++;
+    if(i>=e._n.length){k++;i=0;if(els[k])twRetorno();else twCampana();setTimeout(paso,+(e.dataset.pausa||380));}
     else setTimeout(paso,(c.textContent===' '?1.6:1)*(+e.dataset.v||45));}
   setTimeout(paso,650);
 }
@@ -1113,6 +1144,7 @@ addEventListener('keydown',function(e){
   else if(k==='r'||k==='R'){t0=Date.now();}
   else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('show');
   else if(k==='o'||k==='O')document.getElementById('over').classList.toggle('show');
+  else if(k==='m'||k==='M'){TW.on=!TW.on;try{localStorage.setItem('pres_tecleo',TW.on?'1':'0');}catch(x){}}
   else if(k==='Escape')document.getElementById('over').classList.remove('show');
 });
 function planB(){var p=document.getElementById('planb'),v=document.getElementById('planbv');
